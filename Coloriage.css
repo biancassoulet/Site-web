@@ -190,18 +190,18 @@ main {
 /* ---------- 7. Petits écrans (téléphone) ---------- */
 @media (max-width: 600px) {
 
-  /* Titres : beaucoup moins d'espace */
+  /* Titres : le minimum d'espace */
   header {
-    padding: 2px 8px 4px;
+    padding: 2px 8px;
   }
   h1 {
-    font-size: 7.5vw;
+    font-size: 7vw;
     line-height: 1;
-    margin-top: 16px;
+    margin-top: 14px;
     white-space: normal;
   }
   h2 {
-    font-size: 3.2vw;
+    font-size: 3vw;
     line-height: 1.1;
   }
   h3 {
@@ -213,38 +213,43 @@ main {
     font-size: 3.5vw;
   }
 
-  /* Zone centrale : colonne étroite, toile large et haute */
+  /* Une seule colonne : personnages en rangée, toile pleine largeur */
   main {
-    grid-template-columns: 22vw 1fr;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
     gap: 6px;
     padding: 0 6px;
   }
   #personnages {
+    flex-direction: row;
+    justify-content: space-between;
+    height: 18vw;
     gap: 6px;
   }
   #personnages button {
+    flex: 1;
     border-width: 3px;
-    border-radius: 24px;
+    border-radius: 20px;
   }
   #toile {
     border-width: 4px;
     border-radius: 24px;
   }
 
-  /* Palette : plus compacte */
+  /* Palette compacte */
   #palette {
     flex-wrap: wrap;
     justify-content: center;
     max-width: 96vw;
-    gap: 2.5vw;
-    padding: 6px 12px;
-    margin: 6px 0;
+    gap: 1.5vw;
+    padding: 5px 10px;
+    margin: 4px 0;
     border-width: 2px;
     border-radius: 30px;
   }
   .couleur {
-    width: 9vw;
-    height: 9vw;
+    width: 7vw;
+    height: 7vw;
     border-width: 2px;
   }
   .couleur.selectionnee {
