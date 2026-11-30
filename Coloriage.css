@@ -186,12 +186,16 @@ main {
   z-index: -1;      /* derrière tout le reste */
 }
 
-/* Plan B si tu préfères des ronds : remplace le clip-path ci-dessus par
-   border-radius: 50%; */
 
 /* ---------- 7. Petits écrans ---------- */
 @media (max-width: 600px) {
-  main { grid-template-columns: 80px 1fr; gap: 8px; padding: 0 8px; }
-  .couleur { width: 40px; height: 40px; }
-  #palette { gap: 12px; }
+  h1 {
+    font-size: 11vw;
+    white-space: normal;   /* le titre peut passer à la ligne */
+  }
+  h2 {
+    font-size: 6vw;
+  }
+  h3 {
+    font-size: 4vw;
 }
