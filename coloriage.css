@@ -240,7 +240,7 @@ main {
   #palette {
     flex-wrap: wrap;
     justify-content: center;
-    max-width: 96vw;
+    max-width: 76vw;
     gap: 1.5vw;
     padding: 5px 10px;
     margin: 4px 0;
