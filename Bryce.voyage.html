@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sticker</title>
+
+<style>
+#sticker {
+  animation: flotte 15s ease-in-out infinite;
+}
+  @font-face {
+    font-family: "Striper";
+    src: url("Striper-Regular.woff2");
+  }
+
+
+@keyframes flotte {
+  0%, 100% { transform: translate(-300%, 100%) rotate(-360deg); }
+  50%      { transform: translate(-50%, -58%) rotate(180deg); }
+}
+
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;              /* pas de barres de défilement */
+    background-image: url("Paysage.1.bmp");
+    background-size: cover;        /* l'image couvre tout l'écran */
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  h1 {
+    font-family: "Striper", Striper, sans-serif;
+    text-align: center;
+    font-size: 4vw;
+  }
+h1 {
+  text-shadow:
+     1px  4px 0 white,
+    -1px  4px 0 purple,
+     1px -4px 0 white,
+    -1px -4px 0 purple;
+}
+
+  /* LE STICKER */
+  #sticker {
+    position: fixed;
+    top: 20%;                      /* ← ajuste ces 2 valeurs à la main */
+    left: 60%;
+    transform: translate(-50%, -50%);  /* centre l'image sur ce point */
+    width: 250px;                  /* ← taille du sticker */
+    cursor: pointer;
+    filter: drop-shadow(0 0 0 white) drop-shadow(0 0 6px white); /* effet bord de sticker */
+  }
+</style>
+</head>
+
+<body>
+  <h1>Bryce rêve de voyage</h1>
+  <img id="sticker" src="Capitaine.binak.png" alt="Sticker">
+
+  <script>
+    const fonds = ["Paysage.1.bmp", "Paysage.2.bmp", "Paysage.3.bmp", "Paysage.4.bmp"];
+    let index = 0;
+
+    const sticker = document.getElementById("sticker");
+
+    sticker.addEventListener("click", function () {
+      index = (index + 1) % fonds.length;   // passe à la suivante, puis revient à 0
+      document.body.style.backgroundImage = "url(" + fonds[index] + ")";
+    });
+  </script>
+</body>
+</html>
