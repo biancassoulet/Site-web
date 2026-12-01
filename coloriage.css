@@ -186,73 +186,12 @@ main {
   z-index: -1;      /* derrière tout le reste */
 }
 
+/* Plan B si tu préfères des ronds : remplace le clip-path ci-dessus par
+   border-radius: 50%; */
 
-/* ---------- 7. Petits écrans (téléphone) ---------- */
+/* ---------- 7. Petits écrans ---------- */
 @media (max-width: 600px) {
-
-  /* Titres : le minimum d'espace */
-  header {
-    padding: 2px 8px;
-  }
-  h1 {
-    font-size: 7vw;
-    line-height: 1;
-    margin-top: 14px;
-    white-space: normal;
-  }
-  h2 {
-    font-size: 3vw;
-    line-height: 1.1;
-  }
-  h3 {
-    font-size: 3vw;
-  }
-  .retour {
-    top: 4px;
-    left: 8px;
-    font-size: 3.5vw;
-  }
-
-  /* Une seule colonne : personnages en rangée, toile pleine largeur */
-  main {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-    gap: 6px;
-    padding: 0 6px;
-  }
-  #personnages {
-    flex-direction: row;
-    justify-content: space-between;
-    height: 18vw;
-    gap: 6px;
-  }
-  #personnages button {
-    flex: 1;
-    border-width: 3px;
-    border-radius: 20px;
-  }
-  #toile {
-    border-width: 4px;
-    border-radius: 24px;
-  }
-
-  /* Palette compacte */
-  #palette {
-    flex-wrap: wrap;
-    justify-content: center;
-    max-width: 76vw;
-    gap: 1.5vw;
-    padding: 5px 10px;
-    margin: 4px 0;
-    border-width: 2px;
-    border-radius: 30px;
-  }
-  .couleur {
-    width: 7vw;
-    height: 7vw;
-    border-width: 2px;
-  }
-  .couleur.selectionnee {
-    transform: scale(1.25);
-  }
+  main { grid-template-columns: 80px 1fr; gap: 8px; padding: 0 8px; }
+  .couleur { width: 40px; height: 40px; }
+  #palette { gap: 12px; }
 }
